@@ -1,6 +1,6 @@
 from unittest.mock import patch, Mock
 from django.test import SimpleTestCase
-from movies.services import TmdbMovieService, TMDB_API_KEY 
+from movies.services import TmdbMovieService
 
 class TmdbMovieServiceTests(SimpleTestCase):
 
@@ -16,7 +16,7 @@ class TmdbMovieServiceTests(SimpleTestCase):
         }
     )
     @patch("movies.services.requests.get")
-    def test_response_data_is_correct(
+    def test_discover_top5_returns_formatted_movies_on_http_200(
         self, mock_get, mock_genre_map
     ):
         mock_response = Mock()
