@@ -7,7 +7,7 @@ class TmdbMovieServiceTests(SimpleTestCase):
     def setUp(self):
         self.service = TmdbMovieService()
 
-    # APIレスポンスから映画情報を取得し、正しく整形できることを検証
+    # APIレスポンスから映画情報を取得し、正しく整形できることを検証[ステータス: 200]
     @patch(
         "movies.services.TmdbMovieService._genre_map",
         return_value={
@@ -20,7 +20,7 @@ class TmdbMovieServiceTests(SimpleTestCase):
         self, mock_get, mock_genre_map
     ):
         mock_response = Mock()
-
+        mock_response.status_code = 200
         mock_response.json.return_value = {
             "results": [
                 {
@@ -37,7 +37,7 @@ class TmdbMovieServiceTests(SimpleTestCase):
         mock_get.return_value = mock_response
 
         actual_movies = self.service.discover_top5()
-
+        
         self.assertEqual(len(actual_movies), 1)
         self.assertEqual(actual_movies[0]["id"], 1)
         self.assertEqual(actual_movies[0]["title"], "テスト映画")
@@ -51,3 +51,5 @@ class TmdbMovieServiceTests(SimpleTestCase):
             ["ドラマ", "ロマンス"]
         )
         self.assertEqual(actual_movies[0]["rating"], 4.0)
+
+    
